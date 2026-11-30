@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Manual gratis · TrendPets MX</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="TrendPets MX">
+<meta property="og:title" content="El Manual gratis 🐾 TrendPets MX"><meta property="og:description" content="Tu página del video: pasos fáciles para paseos sin explosión.">
+<meta property="og:url" content="https://dpsystemsia.github.io/manual-trendpets/"><meta property="og:image" content="https://dpsystemsia.github.io/manual-trendpets/og.png"><meta property="og:image:secure_url" content="https://dpsystemsia.github.io/manual-trendpets/og.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="El Manual gratis de TrendPets MX">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://dpsystemsia.github.io/manual-trendpets/og.png"><link rel="icon" href="og.png">
 <meta name="description" content="Todas las páginas del Manual TrendPets MX: checklists y ejercicios para paseos sin explosión.">
 <style>
 :root{--bg:#fff8ec;--ink:#1b3a4b;--soft:#5b6b75;--card:#fff;--coral:#ff7a59;--sun:#ffd23f;--teal:#2a9d8f;--sky:#3ec1d3;--blue:#1d6fa8;--line:#f0e2c8}
@@ -67,5 +72,8 @@ function page(p){document.title=`PÁG. ${pad(p.n)} · ${p.t}`; const k="tp_ck_"+
  app.querySelectorAll(".steps input").forEach(c=>c.onchange=()=>{ck[c.dataset.j]=c.checked;st.set(k,ck);c.parentElement.classList.toggle("ok",c.checked)});scrollTo(0,0)}
 function go(q){const n=parseInt(String(q).replace(/\D/g,""),10); if(byN[n]) location.hash=n; else alert("Esa página no existe todavía. Revisa el número del video 🐾")}
 function route(){const n=parseInt(location.hash.slice(1),10); byN[n]?page(byN[n]):home()}
+const CNT=k=>{try{fetch("https://abacus.jasoncameron.dev/hit/trendpetsmx-manual/"+k,{mode:"cors",keepalive:true}).catch(()=>{})}catch(e){}};
+CNT("visitas"); if(!st.get("tp_v")){st.set("tp_v",1);CNT("unicos")}
+document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(!a)return;CNT(a.classList.contains("ghost")?"clic_test":"clic_plan")});
 addEventListener("hashchange",route); route();
 </script></body></html>
